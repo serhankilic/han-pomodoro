@@ -10,6 +10,24 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Custom Colors from deneme.html */
+  --color-primary: #f9f506;
+  --color-background-light: #f8f8f5;
+  --color-background-dark: #1a1a1a;
+  --color-dark-panel: #262626;
+  --color-neon-text: #f9f506;
+
+  /* Custom Font */
+  --font-display: var(--font-spline-sans), "Spline Sans", "sans-serif";
+
+  /* Custom Border Radius */
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+
+  /* Custom Background Image */
+  --image-grid-pattern: linear-gradient(to right, #333 1px, transparent 1px),
+    linear-gradient(to bottom, #333 1px, transparent 1px);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +41,42 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom Styles for the futuristic feel */
+.tech-grid {
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+.timer-glow {
+  text-shadow: 0 0 20px rgba(249, 245, 6, 0.4);
+}
+
+.glass-panel {
+  background: rgba(38, 38, 38, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Material Symbols classes */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Scrollbar styling */
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
 }
