@@ -1,31 +1,13 @@
 import Image from "next/image";
+import Header from "./components/Header";
+import TimerDisplay from "./components/TimerDisplay";
 
 export default function Home() {
   return (
     // Applied body classes from HTML to this main wrapper
     <div className="bg-[#121212] text-white font-display overflow-hidden h-screen w-full flex flex-col">
       {/* Top Navigation (Simplified for minimal look) */}
-      <header className="flex items-center justify-between px-8 py-5 border-b border-white/10 relative z-20 bg-[#121212]">
-        <div className="flex items-center gap-3">
-          <span className="material-symbols-outlined text-primary text-3xl">timer</span>
-          <h1 className="text-xl font-bold tracking-tight text-white">
-            SERODORO
-          </h1>
-        </div>
-        <div className="flex items-center gap-6">
-          <div className="hidden md:flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-            <span className="text-xs font-medium text-gray-300 uppercase tracking-widest">System Online</span>
-          </div>
-          {/* TODO: Connect user profile data */}
-          <div 
-            className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" 
-            data-alt="User profile avatar showing a stylized cyberpunk character" 
-            style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAerU1GIf1LD4yYVOTRVd19R9LG-TCUFZr0ADElgMB7wuFZsqVc043ZkYN66ZrYaqfp6cWbeGIuKwSX2qoSQn0Y0UGchu6ITdDAkXHTmjiy7SVZ7dNgwdg6auDaT0lyY8ZnhdZyO4KAO5z0UYxUEIlS68_RYfccr4BbF3KqHfqbfFRuvc0BptFZeCJEo56a0eMghJ3mO3co__sPJg4b0ziHVYBXTzGynwFauhcrDWAvVbb935BvP7nRLUn4ySy89zsTJGYubZpEnGA")' }}
-          ></div>
-        </div>
-      </header>
-      
+      <Header />
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col lg:flex-row relative z-10 overflow-hidden">
         {/* Left Pane: Timer (70% width on large screens) */}
@@ -37,23 +19,10 @@ export default function Home() {
             <div className="text-xs font-mono text-primary/70 tracking-[0.2em] uppercase">Current Session</div>
             <div className="h-px w-12 bg-primary/30"></div>
           </div>
+
           {/* Timer Display */}
-          <div className="relative z-10 flex flex-col items-center mb-12">
-            <div className="flex items-baseline gap-2 md:gap-4 font-mono leading-none tracking-tighter select-none">
-              {/* Minutes */}
-              {/* TODO: Implement timer logic */}
-              <div className="relative group">
-                <span className="text-[120px] md:text-[180px] lg:text-[220px] font-bold text-white timer-glow transition-all duration-300 group-hover:text-primary">25</span>
-                <span className="absolute -bottom-4 md:-bottom-8 left-0 right-0 text-center text-sm font-sans font-normal text-gray-500 tracking-widest uppercase">Minutes</span>
-              </div>
-              <span className="text-[80px] md:text-[120px] lg:text-[150px] font-light text-gray-600 animate-pulse pb-10 md:pb-20">:</span>
-              {/* Seconds */}
-              <div className="relative group">
-                <span className="text-[120px] md:text-[180px] lg:text-[220px] font-bold text-white timer-glow transition-all duration-300 group-hover:text-primary">00</span>
-                <span className="absolute -bottom-4 md:-bottom-8 left-0 right-0 text-center text-sm font-sans font-normal text-gray-500 tracking-widest uppercase">Seconds</span>
-              </div>
-            </div>
-          </div>
+          <TimerDisplay />
+
           {/* Controls */}
           <div className="relative z-10 flex gap-6 items-center">
             {/* TODO: Add onClick handlers for buttons */}
