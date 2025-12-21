@@ -1,8 +1,38 @@
-
-import Link from "next/link";
+'use client';
 import Header from "../components/Header";
+import { useState } from "react";
+
+type Todo = {
+  id: number;
+  text: string;
+  done: boolean;
+};
 
 export default function TodoPage() {
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [text, setText] = useState<string>('');
+
+  const addTodo = () => {
+    if (!text.trim()) return;
+    const newTodo: Todo = {
+      id: Date.now(),
+      text: text.trim(),
+      done: false,
+    };
+    setTodos([newTodo, ...todos]);
+    setText('');
+  };
+
+  const toggleTodo = (id: number) => {
+    setTodos(todos.map(todo => 
+      todo.id === id ? { ...todo, done: !todo.done } : todo
+    ));
+  };
+
+  const deleteTodo = (id: number) => {
+    setTodos(todos.filter(todo => todo.id !== id));
+  };
+
   return (
     <div className="bg-[#121212] min-h-screen text-white font-display flex flex-col relative overflow-hidden">
         {/* Background Grid Texture */}
@@ -30,39 +60,51 @@ export default function TodoPage() {
                             <input 
                                 type="text" 
                                 placeholder="Add a new task..." 
+                                value={text}
+                                onChange={(e) => setText(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && addTodo()}
                                 className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-primary/50 transition-colors"
                             />
-                            <button className="bg-primary text-black font-bold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity uppercase tracking-wide text-sm">
+                            <button 
+                                onClick={addTodo}
+                                className="bg-primary text-black font-bold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity uppercase tracking-wide text-sm"
+                            >
                                 Add
                             </button>
                         </div>
 
-                        {/* Task List Template - User will implement logic here */}
+                        {/* Task List */}
                         <div className="flex flex-col gap-3">
-                            {/* Template Item: Done */}
-                            <div className="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/5 transition-all cursor-pointer">
-                                <div className="w-5 h-5 rounded border-2 flex items-center justify-center transition-colors bg-primary border-primary">
-                                    <span className="material-symbols-outlined text-black text-[16px] font-bold">check</span>
+                            {todos.length === 0 && (
+                                <div className="text-center text-gray-500 py-10 font-mono text-sm">
+                                    No tasks yet. Add one to get started.
                                 </div>
-                                <span className="text-lg text-gray-500 line-through">Example Completed Task</span>
-                                <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <button className="p-2 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors">
-                                        <span className="material-symbols-outlined text-[20px]">delete</span>
-                                    </button>
+                            )}
+                            {todos.map((todo) => (
+                                <div 
+                                    key={todo.id}
+                                    onClick={() => toggleTodo(todo.id)}
+                                    className="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/5 transition-all cursor-pointer"
+                                >
+                                    <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${todo.done ? 'bg-primary border-primary' : 'border-gray-500 group-hover:border-primary'}`}>
+                                        {todo.done && <span className="material-symbols-outlined text-black text-[16px] font-bold">check</span>}
+                                    </div>
+                                    <span className={`text-lg transition-all ${todo.done ? 'text-gray-500 line-through' : 'text-gray-200'}`}>
+                                        {todo.text}
+                                    </span>
+                                    <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <button 
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                deleteTodo(todo.id);
+                                            }}
+                                            className="p-2 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
+                                        >
+                                            <span className="material-symbols-outlined text-[20px]">delete</span>
+                                        </button>
+                                    </div>
                                 </div>
-                            </div>
-
-                             {/* Template Item: Active */}
-                             <div className="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/5 transition-all cursor-pointer">
-                                <div className="w-5 h-5 rounded border-2 flex items-center justify-center transition-colors border-gray-500 group-hover:border-primary">
-                                </div>
-                                <span className="text-lg text-gray-200">Example Active Task</span>
-                                <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <button className="p-2 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors">
-                                        <span className="material-symbols-outlined text-[20px]">delete</span>
-                                    </button>
-                                </div>
-                            </div>
+                            ))}
                         </div>
                     </div>
                 </div>
