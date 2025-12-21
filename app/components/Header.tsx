@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 
 
@@ -5,10 +6,13 @@ export default function Header() {
     return (
               <header className="flex items-center justify-between px-8 py-5 border-b border-white/10 relative z-20 bg-[#121212]">
         <div className="flex items-center gap-3">
-          <span className="material-symbols-outlined text-primary text-3xl">timer</span>
-          <h1 className="text-xl font-bold tracking-tight text-white">
-            SERODORO
-          </h1>
+          <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <span className="material-symbols-outlined text-primary text-3xl">timer</span>
+            <h1 className="text-xl font-bold tracking-tight text-white">
+              SERODORO
+            </h1>
+          </Link>
+          <Link href="/todo" className="text-sb font-medium text-gray-300 uppercase hover:text-white transition-colors cursor-pointer ml-4">Todo</Link>
         </div>
         <div className="flex items-center gap-6">
           <div className="hidden md:flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
