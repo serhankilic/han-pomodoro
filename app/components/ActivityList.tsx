@@ -96,11 +96,11 @@ export default function ActivityList() {
           {/* Bottom Stats (Mini Dashboard) */}
           <div className="p-6 border-t border-white/5 bg-[#141414]">
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 rounded-xl p-3 flex flex-col gap-1">
+              <div className="bg-white/5 rounded-xl p-3 flex flex-col gap-1 pl-6">
                 <span className="text-[10px] uppercase tracking-widest text-gray-500">Total Focus</span>
                 <span className="text-xl font-bold text-white">4.2 <span className="text-sm text-gray-400 font-normal">hrs</span></span>
               </div>
-              <div className="bg-white/5 rounded-xl p-3 flex flex-col gap-1">
+              <div className="bg-white/5 rounded-xl p-3 flex flex-col gap-1 pl-6">
                 <span className="text-[10px] uppercase tracking-widest text-gray-500">Streak</span>
                 <span className="text-xl font-bold text-primary">5 <span className="text-sm text-gray-400 font-normal">days</span></span>
               </div>

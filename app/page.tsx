@@ -13,24 +13,17 @@ export default function Home() {
   return (
     // Applied body classes from HTML to this main wrapper
     <div className="bg-[#121212] text-white font-display overflow-hidden h-screen w-full flex flex-col">
-      {/* Top Navigation (Simplified for minimal look) */}
       <Header />
-      {/* Main Content Area */}
       <main className="flex-1 flex flex-col lg:flex-row relative z-10 overflow-hidden">
-        {/* Left Pane: Timer (70% width on large screens) */}
         <section className="relative flex-1 flex flex-col items-center justify-center p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-white/10 group">
-          {/* Background Grid Texture */}
           <div className="absolute inset-0 bg-grid-pattern opacity-[0.07] tech-grid pointer-events-none"></div>
-          {/* Focus Status */}
           <div className="absolute top-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
             <div className="text-xs font-mono text-primary/70 tracking-[0.2em] uppercase">Current Session</div>
             <div className="h-px w-12 bg-primary/30"></div>
           </div>
 
-          {/* Timer Display */}
           <TimerDisplay minutes={minutes} seconds={seconds} />
 
-          {/* Controls */}
           <Controls 
             isActive={isActive}
             onStart={start} 

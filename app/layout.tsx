@@ -19,7 +19,7 @@ const splineSans = Spline_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Futuristic Pomodoro Dashboard",
+  title: "Serodoro",
   description: "A high-performance focus timer",
 };
 
